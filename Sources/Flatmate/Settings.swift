@@ -19,6 +19,13 @@ enum Settings {
         set { UserDefaults.standard.set(try? JSONEncoder().encode(newValue), forKey: "diary") }
     }
 
+    static var shortcut: Shortcut {
+        get {
+            UserDefaults.standard.data(forKey: "shortcut").flatMap { try? JSONDecoder().decode(Shortcut.self, from: $0) } ?? Shortcut()
+        }
+        set { UserDefaults.standard.set(try? JSONEncoder().encode(newValue), forKey: "shortcut") }
+    }
+
     static func isQuiet(_ now: Date) -> Bool {
         let saved = UserDefaults.standard
         return saved.bool(forKey: "quietHours")
